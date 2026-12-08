@@ -136,37 +136,34 @@ class _MyFormState extends State<MyForm> {
                         ),
                       ),
                       const SizedBox(height: 20,),
-                      SizedBox(
-                        width: 290,
-                        child: TextFormField(
-                           controller: _emailController,
-                           keyboardType: TextInputType.emailAddress,
-                           decoration: InputDecoration(
-                                prefixIcon: Icon(Icons.email),
-                                hintText: 'Enter your email',
-                                hintStyle: TextStyle(
-                                  fontSize: 20,
-                                ),
-                                enabledBorder: OutlineInputBorder(
-                                  borderRadius: BorderRadius.circular(12),
-                                  borderSide: BorderSide(color: Colors.blueGrey),
-                                ),
-                                focusedBorder: OutlineInputBorder(
-                                  borderRadius: BorderRadius.circular(12),
-                                  borderSide: BorderSide(color: Colors.indigo),
-                                )
-                            ),
-                           validator: (value) {
-                             if (value == null || value.trim().isEmpty) {
-                               return 'Please enter your email';
-                            }
-                            final emailRegex = RegExp(r'^[\w-\.]+@([\w-]+\.)+[\w-]{2,4}$');
-                            if (!emailRegex.hasMatch(value.trim())) {
-                               return 'Enter a valid email address';
-                            }
-                            return null;
-                           },
-                        ),
+                      TextFormField(
+                         controller: _emailController,
+                         keyboardType: TextInputType.emailAddress,
+                         decoration: InputDecoration(
+                              prefixIcon: Icon(Icons.email),
+                              hintText: 'Enter your email',
+                              hintStyle: TextStyle(
+                                fontSize: 20,
+                              ),
+                              enabledBorder: OutlineInputBorder(
+                                borderRadius: BorderRadius.circular(12),
+                                borderSide: BorderSide(color: Colors.blueGrey),
+                              ),
+                              focusedBorder: OutlineInputBorder(
+                                borderRadius: BorderRadius.circular(12),
+                                borderSide: BorderSide(color: Colors.indigo),
+                              )
+                          ),
+                         validator: (value) {
+                           if (value == null || value.trim().isEmpty) {
+                             return 'Please enter your email';
+                          }
+                          final emailRegex = RegExp(r'^[\w-\.]+@([\w-]+\.)+[\w-]{2,4}$');
+                          if (!emailRegex.hasMatch(value.trim())) {
+                             return 'Enter a valid email address';
+                          }
+                          return null;
+                         },
                       ),
                       const SizedBox(height: 20,),
                       ElevatedButton(
